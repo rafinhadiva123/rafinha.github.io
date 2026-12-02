@@ -1,6 +1,6 @@
-// Contagem regressiva até 18 de dezembro às 18h (horário de Brasília).
-// Só a conta, sem three: o painel em 3D (render/relogio.js) e a planta sem 3D
-// (ui/planta2d.js) usam a mesma.
+// Contagem regressiva até 18 de dezembro às 18h (horário de Brasília): um
+// selo no alto do palco, no meio, com dias, horas e minutos. Vale para o 3D
+// e para a planta (ui/pagina.js monta depois da versão escolhida).
 
 /* 18/12/2026, 18h em Brasília (UTC−3, sem horário de verão) */
 export const ALVO = new Date('2026-12-18T18:00:00-03:00');
@@ -50,4 +50,39 @@ export function acompanhar(fn, { alvo = ALVO, relogio = () => new Date() } = {})
   }
   passo();
   return () => { parado = true; clearTimeout(id); };
+}
+
+/**
+ * Põe o selo da contagem no alto do palco, no meio.
+ * @returns parar (tira o selo e o relógio)
+ */
+export function montarContagem(palco, opcoes) {
+  const selo = document.createElement('div');
+  selo.className = 'esc-contagem';
+  selo.setAttribute('role', 'timer');
+  const tit = document.createElement('span');
+  tit.className = 'ct-tit';
+  tit.textContent = `Faltam para ${ROTULO_ALVO}`;
+  const num = document.createElement('span');
+  num.className = 'ct-num';
+  num.setAttribute('aria-hidden', 'true');
+  selo.append(tit, num);
+  palco.appendChild(selo);
+
+  const dois = n => String(n).padStart(2, '0');
+  const pararRelogio = acompanhar(f => {
+    selo.setAttribute('aria-label', fraseFalta(f));
+    if (f.acabou) {
+      tit.textContent = ROTULO_ALVO;
+      num.innerHTML = '<span class="ct-fim">Chegou!</span>';
+      return;
+    }
+    num.innerHTML = '';
+    for (const [n, rot] of [[f.dias, f.dias === 1 ? 'dia' : 'dias'], [f.horas, 'h'], [f.minutos, 'min']]) {
+      const b = document.createElement('b'); b.textContent = dois(n);
+      const i = document.createElement('i'); i.textContent = rot;
+      num.append(b, i);
+    }
+  }, opcoes);
+  return () => { pararRelogio(); selo.remove(); };
 }

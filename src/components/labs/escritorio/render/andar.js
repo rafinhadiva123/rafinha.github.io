@@ -12,7 +12,6 @@ import { mesclarEstatico } from './estatico.js';
 import { montarMoveis } from './moveis.js';
 import { criarMultidao } from './multidao.js';
 import { montarColisao } from './colisao.js';
-import { criarRelogio } from './relogio.js';
 
 export function criarAndar(palco) {
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,8 +84,6 @@ export function criarAndar(palco) {
   anel.visible = false;
   anel.renderOrder = 2;
   cena.add(anel);
-  /* contagem regressiva na parede do logo (o desenho muda a cada minuto) */
-  const relogio = criarRelogio(cena, marcar);
   renderer.shadowMap.needsUpdate = true;
 
   /* câmera: voo suave entre vistas */
@@ -245,7 +242,6 @@ export function criarAndar(palco) {
     if (parado) return;
     parado = true;
     cancelAnimationFrame(quadroId);
-    relogio.parar();
     observaTamanho.disconnect();
     observaTema.disconnect();
     esquema.removeEventListener('change', lerFundo);
