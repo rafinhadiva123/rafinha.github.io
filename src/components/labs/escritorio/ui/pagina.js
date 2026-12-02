@@ -7,6 +7,7 @@
 // ?planta abre a versão sem 3D, ?3d força o 3D, ?local usa o banco deste
 // navegador (sem rede, para testar).
 import { versaoDoAparelho, guardarPreferencia, MOTIVOS } from './capacidade.js';
+import { montarContagem } from './contagem.js';
 
 const MSG_FALHA_3D = 'Não deu para abrir o 3D aqui, então abrimos a planta vista de cima.';
 const MSG_PERDEU_3D = 'O 3D parou de responder neste aparelho, então trocamos para a planta vista de cima.';
@@ -39,9 +40,11 @@ export async function iniciarPagina(raiz) {
   let versao = null;
   let fila = Promise.resolve();
   let soltarPerda = null;
+  let pararContagem = null;
 
   function limparPalco() {
     if (soltarPerda) { soltarPerda(); soltarPerda = null; }
+    if (pararContagem) { pararContagem(); pararContagem = null; }
     if (esc) { try { esc.parar(); } catch { /* já parou */ } esc = null; }
     palco.replaceChildren();
     palco.className = 'esc-palco';
@@ -88,6 +91,8 @@ export async function iniciarPagina(raiz) {
       palco.removeAttribute('aria-busy');
     }
     atualizarBarra();
+    /* contagem até 18/12, 18h: no alto do palco, no meio, nas duas versões */
+    pararContagem = montarContagem(palco);
     const frase = motivo === 'falhou' ? MSG_FALHA_3D : motivo === 'perdeu' ? MSG_PERDEU_3D : MOTIVOS[motivo];
     if (frase) esc.avisar(frase);
     return esc;

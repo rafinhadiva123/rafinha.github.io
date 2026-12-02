@@ -324,6 +324,23 @@
 .esc-palco .p2-zoom button:disabled { opacity: 0.45; cursor: default; }
 .esc-palco .p2-zoom button:focus-visible { outline: 2px solid var(--destaque, #24306b); outline-offset: 2px; }
 
+/* ---- contagem regressiva até 18/12, 18h (ui/contagem.js), no alto, no meio ---- */
+.esc-palco .esc-contagem {
+  position: absolute; left: 50%; top: 12px; z-index: 3; translate: -50% 0;
+  display: grid; justify-items: center; gap: 2px;
+  margin: 0; padding: 6px 14px 7px; border-radius: 10px;
+  background: #14171c; color: #e9e6df;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  pointer-events: none; white-space: nowrap;
+}
+.esc-palco .ct-tit { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa0a8; }
+.esc-palco .ct-num { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.esc-palco .ct-num b { font-size: 1.35rem; font-weight: 800; line-height: 1.1; color: #ffcf5a; }
+.esc-palco .ct-num i { font-style: normal; font-size: 0.7rem; color: #9aa0a8; margin-inline-end: 6px; }
+.esc-palco .ct-num i:last-child { margin-inline-end: 0; }
+.esc-palco .ct-fim { font-size: 1.1rem; font-weight: 800; color: #ffcf5a; }
+
 /* tema claro do site */
 :root[data-tema='claro'] .esc-palco { --scene: #e3e6eb; --esc-erro: #b3261e; }
 
@@ -332,4 +349,6 @@
   .esc-palco .ed-raiz { left: 0; top: auto; width: auto; height: 62%; border-left: 0; border-top: 1px solid var(--esc-linha); box-shadow: 0 -8px 24px rgb(0 0 0 / 0.12); }
   .esc-palco .bu-raiz { width: calc(100% - 24px); }
   .esc-palco .pa-ajuda { display: none; }
+  /* a busca ocupa a largura toda lá em cima: a contagem desce um pouco */
+  .esc-palco .esc-contagem { top: 58px; }
 }
