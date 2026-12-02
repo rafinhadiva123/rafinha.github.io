@@ -14,6 +14,7 @@ import { FIXOS } from '../planta/fixos.js';
 import { criarNucleo } from './nucleo.js';
 import { criarBusca } from './busca.js';
 import { abrirEditor } from './editor.js';
+import { acompanhar, fraseFalta } from './contagem.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const FIXO = new Set(FIXOS.map(f => f.lugar));
@@ -315,6 +316,12 @@ export function criarPlanta(palco) {
   const maisZoom = btn('Aproximar', '+', 1);
   palco.appendChild(zoom);
 
+  /* contagem regressiva até 18/12, 18h (no 3D é o painel na parede do logo) */
+  const contagem = document.createElement('p');
+  contagem.className = 'p2-contagem';
+  palco.appendChild(contagem);
+  const pararContagem = acompanhar(f => { contagem.textContent = fraseFalta(f); });
+
   /* começa olhando para onde estão os 15 de sempre */
   const cx = FIXOS.reduce((s, f) => s + LUGAR.get(f.lugar).x, 0) / FIXOS.length;
   const cz = FIXOS.reduce((s, f) => s + LUGAR.get(f.lugar).z, 0) / FIXOS.length;
@@ -370,7 +377,7 @@ export function criarPlanta(palco) {
     /** quem trata o Enter/clique numa cadeira (ligado pelo criarMais da planta) */
     aoAtivar(fn) { aoAtivar = fn; },
     get escala() { return escala; },
-    parar() { rolagem.remove(); zoom.remove(); palco.classList.remove('p2'); },
+    parar() { pararContagem(); contagem.remove(); rolagem.remove(); zoom.remove(); palco.classList.remove('p2'); },
   };
 }
 
